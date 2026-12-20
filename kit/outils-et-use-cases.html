@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Les outils et les use cases — Jean Barbier</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;color:#1D1D1F;background:#fff;-webkit-font-smoothing:antialiased;text-align:center}
+.w{max-width:620px;margin:0 auto;padding:56px 24px 64px}
+h1{font-size:40px;line-height:1.06;font-weight:700;letter-spacing:-1px;margin:0 0 14px}
+h2.s{font-size:28px;line-height:1.1;letter-spacing:-.6px;margin:56px 0 10px}
+.grad{background:linear-gradient(90deg,#0071E3,#9B51E0);-webkit-background-clip:text;color:transparent}
+.lead{font-size:17px;line-height:1.45;color:#6E6E73;max-width:470px;margin:0 auto}
+.mac{width:84%;max-width:400px;margin:30px auto 26px;display:block;border-radius:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 34px;text-align:left}
+.grid>div{background:#F5F5F7;border-radius:18px;padding:18px 16px}
+.grid>div.full{grid-column:1/-1}
+.grid b{display:block;font-size:16px;line-height:1.2;margin-bottom:6px}
+.grid span{font-size:13.5px;line-height:1.42;color:#6E6E73}
+.logos{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:12px}
+.logos i{font-style:normal;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:#6E6E73;width:52px}
+.logos .mono{width:34px;height:34px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;color:#1D1D1F;margin:0}
+.logos img[src*=pipedrive]{width:19px;padding:4px 7.5px}
+.logos img.crop{object-fit:cover;object-position:left center}
+.logos img{width:26px;height:26px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;box-sizing:content-box}
+.steps{font-size:14px;color:#6E6E73;margin:0 0 26px;line-height:1.6}
+form{max-width:420px;margin:0 auto}
+input,select{width:100%;padding:16px 18px;margin:6px 0;border:1px solid #D2D2D7;border-radius:14px;font-size:17px;background:#fff;font-family:inherit;color:#1D1D1F;-webkit-appearance:none;appearance:none}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2386868B' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 18px center}
+select:invalid{color:#86868B}
+input:focus,select:focus{outline:none;border-color:#0071E3}
+.hp{position:absolute;left:-9999px}
+button,.dl{display:block;width:100%;margin-top:14px;padding:17px;border:0;border-radius:999px;background:#0071E3;color:#fff;font-size:17px;font-weight:600;font-family:inherit;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.6}
+.dl.alt,button.alt{background:#F5F5F7;color:#0071E3}
+.small{font-size:12px;color:#86868B;margin-top:14px;line-height:1.5}
+.err{color:#D70015;font-size:14px;margin-top:10px;min-height:1em}
+.ok{display:none;max-width:420px;margin:0 auto}
+.ok h2{font-size:30px;letter-spacing:-.5px;margin-bottom:8px}
+.ok p{color:#6E6E73;font-size:16px;line-height:1.45}
+.by{margin-top:48px;font-size:14px;color:#86868B}
+.lib{margin:56px 0 0;text-align:left}
+.lib h3{font-size:24px;letter-spacing:-.4px;text-align:center;margin-bottom:6px}
+.lib .sub{text-align:center;font-size:15px;color:#6E6E73;margin-bottom:18px}
+.card{display:flex;gap:14px;align-items:center;background:#F5F5F7;border-radius:18px;padding:16px;margin-bottom:10px;text-align:left}
+.card .ic{font-size:26px}
+.card b{display:block;font-size:15.5px;line-height:1.25}
+.card span{font-size:13.5px;color:#6E6E73;line-height:1.4}
+.tag{margin-left:auto;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.on{background:#E3F5E8;color:#1E7B34}.soon{background:#fff;color:#86868B}
+.not{font-size:20px;line-height:1.35;font-weight:600;letter-spacing:-.3px;max-width:460px;margin:0 auto 22px}
+.not s{color:#86868B;font-weight:500}
+.agents{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.ag{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px}
+.ag .av{font-size:22px;width:36px;height:36px;border-radius:50%;background:#F5F5F7;display:flex;align-items:center;justify-content:center;flex:none}
+.ag b{display:inline;font-size:15px;margin:0}
+.ag em{font-style:normal;font-size:11px;font-weight:600;color:#0071E3;background:#F0F7FF;border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap}
+.ag span{display:block;font-size:13px;color:#6E6E73;line-height:1.35;margin-top:2px}
+.get{display:flex;gap:10px;margin:0 0 18px;text-align:left}
+.get div{flex:1;background:#F5F5F7;border-radius:18px;padding:16px 14px}
+.get .ic{font-size:26px;display:block;margin-bottom:6px}
+.get b{display:block;font-size:15.5px;line-height:1.2}
+.get span{font-size:13px;color:#6E6E73;line-height:1.35}
+.inc{font-size:13px;color:#86868B;margin:-14px 0 30px}
+
+html{scroll-behavior:smooth}
+h1,h2,.lead,.steps,.small,.ok p{text-wrap:balance}
+.cta{display:inline-block;width:auto;padding:16px 30px;margin-top:24px}
+.phone{width:290px;margin:40px auto 10px;background:#1D1D1F;border-radius:46px;padding:10px;text-align:left}
+.scr{background:#F5F5F7;border-radius:37px;padding:20px 14px 18px}
+.scr .h{font-size:12.5px;color:#6E6E73;padding:0 6px}
+.scr .t{font-size:23px;font-weight:700;letter-spacing:-.5px;padding:0 6px;margin-bottom:12px}
+.bx{background:#fff;border-radius:16px;padding:13px 14px;margin-bottom:8px}
+.bx small{display:block;font-size:12px;color:#6E6E73;margin-bottom:3px}
+.bx strong{font-size:26px;letter-spacing:-.8px;line-height:1.1}
+.bar{height:7px;border-radius:9px;background:#E8E8ED;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:72%;border-radius:9px;background:#0071E3}
+.ln{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:5px 0}
+.ln em{font-style:normal;font-weight:600;white-space:nowrap}
+.up{color:#1E7B34}.todo{color:#B25000}
+.tools{text-align:left;margin:26px 0 0}
+.tools div{padding:18px 0;border-top:1px solid #E5E5EA}
+.tools div:last-child{border-bottom:1px solid #E5E5EA}
+.tools b{display:block;font-size:19px;letter-spacing:-.3px;line-height:1.25;margin-bottom:4px}
+.tools span{font-size:15.5px;line-height:1.45;color:#6E6E73}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 16px}
+.chips button{width:auto;margin:0;padding:11px 17px;font-size:15px;background:#F5F5F7;color:#1D1D1F}
+.chips button[aria-selected=true]{background:#1D1D1F;color:#fff}
+.uc{background:#F5F5F7;border-radius:22px;padding:8px 20px;text-align:left}
+.uc[hidden]{display:none}
+.uc div{padding:16px 0}
+.uc div+div{border-top:1px solid #E0E0E5}
+.uc b{display:block;font-size:17px;line-height:1.3;margin-bottom:4px}
+.uc span{font-size:15px;line-height:1.45;color:#6E6E73}
+select[name=interet]:has(option[value=""]:checked){color:#6E6E73}
+input::placeholder,textarea::placeholder{color:#6E6E73;opacity:1}
+textarea{width:100%;padding:16px 18px;margin:6px 0;border:1px solid #D2D2D7;border-radius:14px;font-family:inherit;font-size:17px;line-height:1.4;color:#1D1D1F;resize:vertical;display:block}select:invalid{color:#6E6E73}
+.small,.by{color:#6E6E73}
+:focus-visible{outline:3px solid #0071E3;outline-offset:3px}
+#form{scroll-margin-top:24px}
+@media(max-width:400px){h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.w{max-width:680px}
+.doc{text-align:left}
+.toc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 10px}
+.toc a{padding:10px 16px;border-radius:999px;background:#F5F5F7;color:#1D1D1F;text-decoration:none;font-size:15px;font-weight:600}
+.fiche{background:#F5F5F7;border-radius:22px;padding:22px 20px;margin:12px 0;scroll-margin-top:16px}
+.fiche h3{font-size:21px;letter-spacing:-.3px;line-height:1.25;margin-bottom:4px}
+.fiche .but{font-size:15.5px;color:#6E6E73;line-height:1.45;margin-bottom:12px}
+.fiche ol{padding-left:22px;margin:0 0 14px;font-size:15.5px;line-height:1.5}
+.fiche ol li{margin:4px 0}
+.prompt{background:#fff;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.5;white-space:pre-wrap}
+.copier{display:inline-block;width:auto;margin:10px 0 0;padding:10px 18px;font-size:15px;background:#0071E3}
+.lbl{font-size:12px;font-weight:600;color:#6E6E73;text-transform:uppercase;letter-spacing:.6px;margin:0 0 6px}
+.doc h2.s{text-align:center;scroll-margin-top:16px}
+.fin{text-align:center;margin-top:48px}
+.fin p{font-size:17px;line-height:1.45;color:#1D1D1F;max-width:460px;margin:0 auto}
+
+</style></head><body><div class="w">
+<h1>Les outils<br><span class="grad">et les use cases.</span></h1>
+<p class="lead">Ce que j'utilise chaque jour avec mon équipe commerciale, et ce que tu peux appliquer dans ton entreprise. Chaque fiche se termine par un texte à copier dans ton IA (Claude, ChatGPT ou une autre) : remplace ce qui est entre crochets.</p>
+<div class="toc"><a href="#outils">6 outils</a><a href="#cas">10 use cases</a></div>
+<div class="doc">
+<h2 class="s" id="outils">Les 6 outils<br>de mon équipe.</h2><div class="fiche" id="o0"><h3>📲 Le rapport du jour</h3><p class="but">Savoir chaque soir qui aider, et sur quoi.</p><p class="lbl">La mise en place</p><ol><li>Choisis 4 à 6 chiffres qui font ta réussite (rendez-vous, propositions, signatures).</li><li>Crée un formulaire de 2 minutes, rempli par chaque commercial depuis son téléphone.</li><li>Lis les réponses chaque soir et choisis une action pour le lendemain.</li></ol><p class="lbl">À copier dans ton IA</p><div class="prompt">Je manage une équipe de [nombre] commerciaux qui vendent [ton offre]. Aide-moi à créer un rapport quotidien de 2 minutes, rempli depuis le téléphone. Propose-moi les 5 chiffres les plus utiles pour piloter, les questions exactes à poser, et comment lire les réponses chaque soir pour savoir qui accompagner le lendemain.</div><button type="button" class="copier">Copier</button></div><div class="fiche" id="o1"><h3>☀️ Le brief du matin</h3><p class="but">Arriver au point d'équipe avec les chiffres, les écarts et les priorités.</p><p class="lbl">La mise en place</p><ol><li>Rassemble au même endroit les chiffres de la veille.</li><li>Compare-les à l'objectif du jour et du mois.</li><li>Garde 3 priorités : une victoire à fêter, une personne à accompagner, une action collective.</li></ol><p class="lbl">À copier dans ton IA</p><div class="prompt">Voici les chiffres de mon équipe hier : [colle tes chiffres]. L'objectif du mois est [objectif]. Fais-moi un brief de 10 lignes pour mon point d'équipe de ce matin : où on en est, la victoire à fêter, l'écart à corriger, et les 3 priorités du jour. Ton direct et énergique.</div><button type="button" class="copier">Copier</button></div><div class="fiche" id="o2"><h3>📊 Le tableau de pilotage</h3><p class="but">Un seul écran pour décider : l'objectif, le réalisé, le reste à faire.</p><p class="lbl">La mise en place</p><ol><li>Écris l'objectif du mois, par personne et pour l'équipe.</li><li>Mets à jour le réalisé chaque jour, à partir du rapport du jour.</li><li>Calcule ce qu'il reste à faire par jour ouvré, c'est le chiffre qui fait agir.</li></ol><p class="lbl">À copier dans ton IA</p><div class="prompt">Aide-moi à construire un tableau de pilotage simple dans [Google Sheets ou Excel] pour une équipe de [nombre] commerciaux. Colonnes : objectif du mois, réalisé, pourcentage, reste à faire par jour ouvré. Donne-moi les formules et une mise en forme qui montre en un coup d'œil qui est en avance et qui est en retard.</div><button type="button" class="copier">Copier</button></div><div class="fiche" id="o3"><h3>🤝 La préparation des 1:1</h3><p class="but">Un entretien individuel dont ton commercial ressort plus fort.</p><p class="lbl">La mise en place</p><ol><li>Relis ses chiffres du mois et ses rapports.</li><li>Note un point fort précis, un blocage, et un seul axe de travail.</li><li>Termine par un engagement daté, que vous relirez au prochain 1:1.</li></ol><p class="lbl">À copier dans ton IA</p><div class="prompt">Je prépare un entretien individuel de 30 minutes avec un commercial. Ses chiffres du mois : [chiffres]. Ce que j'ai observé : [observations]. Prépare-moi : un point fort précis à souligner, le blocage principal, 3 questions ouvertes pour qu'il trouve la solution lui-même, et un engagement concret à lui proposer.</div><button type="button" class="copier">Copier</button></div><div class="fiche" id="o4"><h3>🚀 Le parcours de la recrue</h3><p class="but">Les premières semaines balisées, pour accompagner au bon moment.</p><p class="lbl">La mise en place</p><ol><li>Écris ce qu'une recrue doit savoir faire à la fin des semaines 1, 2, 3 et 4.</li><li>Définis les signaux à surveiller : activité, premières ventes, moral.</li><li>Prévois un point court chaque semaine avec ce qu'il a réussi et la prochaine étape.</li></ol><p class="lbl">À copier dans ton IA</p><div class="prompt">Je recrute un commercial pour vendre [ton offre] à [ta cible]. Construis son parcours des 30 premiers jours : objectifs semaine par semaine, ce que je dois lui montrer, les signaux d'alerte à surveiller, et la trame d'un point hebdomadaire de 15 minutes.</div><button type="button" class="copier">Copier</button></div><div class="fiche" id="o5"><h3>✅ Le suivi après signature</h3><p class="but">Chaque vente suivie jusqu'à ce que le client utilise vraiment ce qu'il a acheté.</p><p class="lbl">La mise en place</p><ol><li>Liste les étapes entre la signature et la mise en service.</li><li>Note pour chaque vente l'étape où elle se trouve et la date.</li><li>Chaque matin, sors les ventes bloquées depuis trop longtemps et la relance à faire.</li></ol><p class="lbl">À copier dans ton IA</p><div class="prompt">Voici mes ventes signées et leur étape : [colle ta liste]. Les étapes sont : [tes étapes]. Classe les ventes bloquées depuis plus de [nombre] jours, dis-moi qui relancer en premier, et écris pour chacune une relance courte et polie.</div><button type="button" class="copier">Copier</button></div>
+<h2 class="s" id="cas">10 use cases<br>pour ton entreprise.</h2><p class="lbl" style="margin-top:22px">Vendre</p><div class="fiche" id="c0"><h3> Relancer chaque devis</h3><p class="lbl">À copier dans ton IA</p><div class="prompt">J'ai envoyé ces devis sans réponse : [client, date, montant, contexte]. Classe-les par priorité et écris pour chacun une relance courte, personnelle, qui apporte une raison de répondre.</div><button type="button" class="copier">Copier</button></div><div class="fiche" id="c1"><h3> Préparer un rendez-vous</h3><p class="lbl">À copier dans ton IA</p><div class="prompt">Je rencontre [entreprise] demain, avec [fonction de la personne]. Voici ce que je sais : [infos]. Prépare-moi une fiche : leurs enjeux probables, 5 questions pour les faire parler, les objections possibles et comment y répondre.</div><button type="button" class="copier">Copier</button></div><p class="lbl" style="margin-top:22px">Piloter</p><div class="fiche" id="c2"><h3> Faire parler tes chiffres</h3><p class="lbl">À copier dans ton IA</p><div class="prompt">Voici mes chiffres du mois : [colle-les]. Dis-moi en 10 lignes ce qui avance, ce qui décroche, la cause la plus probable, et les 3 décisions que je devrais prendre cette semaine.</div><button type="button" class="copier">Copier</button></div><div class="fiche" id="c3"><h3> Sortir d'une réunion avec un plan</h3><p class="lbl">À copier dans ton IA</p><div class="prompt">Voici mes notes de réunion : [notes]. Fais-en un compte rendu : décisions prises, actions avec un responsable et une date, et les questions restées ouvertes.</div><button type="button" class="copier">Copier</button></div><p class="lbl" style="margin-top:22px">Recruter</p><div class="fiche" id="c4"><h3> Accueillir une recrue</h3><p class="lbl">À copier dans ton IA</p><div class="prompt">J'accueille un [poste] la semaine prochaine. Prépare son programme de la première semaine, jour par jour, et la liste des 15 questions qu'il risque de poser, avec leurs réponses.</div><button type="button" class="copier">Copier</button></div><div class="fiche" id="c5"><h3> Transmettre un savoir-faire</h3><p class="lbl">À copier dans ton IA</p><div class="prompt">Voici comment mon meilleur [poste] s'y prend pour [tâche] : [explication]. Transforme-le en fiche claire : les étapes, les erreurs à éviter, et un exemple.</div><button type="button" class="copier">Copier</button></div><p class="lbl" style="margin-top:22px">Servir</p><div class="fiche" id="c6"><h3> Répondre plus vite aux clients</h3><p class="lbl">À copier dans ton IA</p><div class="prompt">Voici la question d'un client : [message]. Voici nos règles et nos informations : [documents]. Écris un brouillon de réponse claire et chaleureuse, que je relirai avant envoi.</div><button type="button" class="copier">Copier</button></div><div class="fiche" id="c7"><h3> Repérer les clients à rappeler</h3><p class="lbl">À copier dans ton IA</p><div class="prompt">Voici les demandes clients de la semaine : [liste]. Sors celles qui sont restées sans réponse ou qui montrent une insatisfaction, classées par urgence, avec la première phrase à dire au téléphone.</div><button type="button" class="copier">Copier</button></div><p class="lbl" style="margin-top:22px">Gérer</p><div class="fiche" id="c8"><h3> Suivre les factures en retard</h3><p class="lbl">À copier dans ton IA</p><div class="prompt">Voici mes factures en retard : [client, montant, échéance]. Classe-les par priorité et écris une relance adaptée au retard : courtoise à 7 jours, ferme à 30 jours.</div><button type="button" class="copier">Copier</button></div><div class="fiche" id="c9"><h3> En finir avec la double saisie</h3><p class="lbl">À copier dans ton IA</p><div class="prompt">Je recopie chaque jour [information] depuis [source] vers [outil]. Propose-moi la façon la plus simple d'automatiser cette tâche avec les outils que j'ai déjà, étape par étape.</div><button type="button" class="copier">Copier</button></div>
+</div>
+<div class="fin"><p>Commence par un seul outil cette semaine. Réponds à mon e-mail pour me dire lequel : je te dirai comment aller plus loin.</p></div>
+<p class="by">Jean Barbier</p>
+</div>
+<script>
+document.querySelectorAll(".copier").forEach(b => b.addEventListener("click", async () => {
+  const t = b.previousElementSibling.textContent;
+  try { await navigator.clipboard.writeText(t); b.textContent = "Copié ✓"; }
+  catch (_) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Sélectionné, copie-le"; }
+  setTimeout(() => b.textContent = "Copier", 2000);
+}));
+</script>
+
+</body></html>
